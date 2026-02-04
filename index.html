@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON ENGINEER • Student Hub</title>
+  <meta name="description" content="A futuristic all-in-one student website for engineering: study planner, GPA tracker, notes vault, Pomodoro, quick formulas, and interview prep."/>
+  <style>
+    :root{
+      --bg0:#060814;
+      --bg1:#070a1a;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.04);
+      --stroke: rgba(255,255,255,.12);
+      --text:#e9eeff;
+      --muted:#9aa6c5;
+      --good:#7CFFB2;
+      --warn:#FFD27C;
+      --bad:#FF7C9E;
+      --c1:#62D6FF;
+      --c2:#9B7CFF;
+      --c3:#FF5CE1;
+      --shadow: 0 24px 80px rgba(0,0,0,.45);
+      --r: 18px;
+      --r2: 26px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 900px at 18% 12%, rgba(98,214,255,.18), transparent 60%),
+        radial-gradient(900px 700px at 86% 22%, rgba(155,124,255,.16), transparent 55%),
+        radial-gradient(900px 700px at 70% 95%, rgba(255,92,225,.12), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1200px;margin:0 auto;padding:22px 16px 80px}
+    .topbar{
+      position:sticky; top:14px; z-index:50;
+      border:1px solid var(--stroke);
+      background: rgba(10,14,35,.65);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      border-radius: var(--r2);
+      padding:14px 14px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+    }
+    .brand{display:flex; align-items:center; gap:12px; min-width: 260px}
+    .logo{
+      width:44px;height:44px;border-radius:16px;
+      background: conic-gradient(from 220deg, var(--c1), var(--c2), var(--c3), var(--c1));
+      box-shadow: 0 18px 50px rgba(98,214,255,.15);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:-20px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 55%);
+      transform: rotate(12deg);
+    }
+    .brand h1{margin:0;font-size:14px;letter-spacing:.6px}
+    .brand p{margin:0;color:var(--muted);font-size:12px}
+    .nav{
+      display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .nav a{
+      font-size:12px;
+      color:var(--muted);
+      padding:9px 11px;
+      border-radius:999px;
+      border:1px solid transparent;
+      transition:.18s ease;
+    }
+    .nav a:hover{
+      color:var(--text);
+      border-color:var(--stroke);
+      background: rgba(255,255,255,.05);
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      font-weight:650;
+      font-size:12px;
+      transition:.18s ease;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn.primary{
+      border-color: transparent;
+      background: linear-gradient(135deg, rgba(98,214,255,.9), rgba(155,124,255,.9), rgba(255,92,225,.85));
+      box-shadow: 0 20px 55px rgba(155,124,255,.16);
+    }
+
+    .hero{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+    }
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr}
+      .brand{min-width:auto}
+    }
+    .card{
+      border:1px solid var(--stroke);
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border-radius: var(--r2);
+      box-shadow: var(--shadow);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card.soft{background: var(--card2)}
+    .glowline{
+      position:absolute; left:-30%; right:-30%; top:-30%;
+      height:2px;
+      background: linear-gradient(90deg, transparent, rgba(98,214,255,.9), rgba(255,92,225,.7), transparent);
+      transform: rotate(12deg);
+      opacity:.35;
+      filter: blur(.3px);
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:12px; color:var(--muted);
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.03);
+      width: fit-content;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:99px;
+      background: var(--good);
+      box-shadow: 0 0 0 4px rgba(124,255,178,.12);
+    }
+    .hero h2{
+      margin:12px 0 8px;
+      font-size:40px;
+      line-height:1.08;
+      letter-spacing:-.8px;
+    }
+    .grad{
+      background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .hero p{
+      margin:0 0 14px;
+      color:var(--muted);
+      font-size:15px;
+      max-width: 72ch;
+    }
+    .row{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    .grid{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 980px){
+      .grid{gap:12px}
+    }
+    .col-4{grid-column: span 4}
+    .col-5{grid-column: span 5}
+    .col-6{grid-column: span 6}
+    .col-7{grid-column: span 7}
+    .col-8{grid-column: span 8}
+    .col-12{grid-column: span 12}
+    @media (max-width: 980px){
+      .col-4,.col-5,.col-6,.col-7,.col-8{grid-column: span 12}
+    }
+    .title{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      margin-bottom:10px;
+    }
+    .title h3{margin:0;font-size:14px;letter-spacing:.3px}
+    .title span{
+      font-family: var(--mono);
+      font-size:11px;
+      color:var(--muted);
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.03);
+    }
+    .muted{color:var(--muted)}
+    .mini{font-size:12px}
+    .field{
+      display:flex; flex-direction:column; gap:7px;
+      margin-top:10px;
+    }
+    label{font-size:12px;color:var(--muted)}
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--stroke);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      outline:none;
+      font-family: var(--sans);
+      font-size:13px;
+    }
+    textarea{min-height:92px; resize: vertical}
+    input:focus, textarea:focus, select:focus{
+      border-color: rgba(98,214,255,.6);
+      box-shadow: 0 0 0 4px rgba(98,214,255,.12);
+    }
+    .chips{display:flex; gap:8px; flex-wrap:wrap}
+    .chip{
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.03);
+    }
+    .list{display:grid; gap:10px; margin-top:10px}
+    .item{
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.03);
+    }
+    .item .top{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+      flex-wrap:wrap;
+    }
+    .item h4{margin:0;font-size:13px}
+    .item p{margin:6px 0 0; color:var(--muted); font-size:12px}
+    .pill{
+      font-family: var(--mono);
+      font-size:11px;
+      color:var(--muted);
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.03);
+    }
+    .bar{
+      height:12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.07);
+      border:1px solid var(--stroke);
+      overflow:hidden;
+      margin-top:10px;
+    }
+    .bar > i{
+      display:block; height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+      border-radius:999px;
+      transition: width .3s ease;
+    }
+    .two{
+      display:grid; grid-template-columns: 1fr 1fr; gap:10px;
+    }
+    @media (max-width: 560px){
+      .two{grid-template-columns:1fr}
+    }
+    .kbd{
+      font-family: var(--mono);
+      font-size:11px;
+      padding:3px 7px;
+      border-radius:9px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+    }
+    .footer{
+      margin-top:22px;
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .toast{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 999;
+      border:1px solid var(--stroke);
+      background: rgba(10,14,35,.7);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display:none;
+      max-width: 360px;
+    }
+    .toast b{color:var(--text)}
+    .toast small{display:block;color:var(--muted);margin-top:2px}
+    .show{display:block; animation: pop .18s ease}
+    @keyframes pop{
+      from{transform: translateY(6px); opacity:0}
+      to{transform: translateY(0); opacity:1}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>NEON ENGINEER</h1>
+          <p>Futuristic Student Hub • Planner • GPA • Notes • Pomodoro • Formulas</p>
+        </div>
+      </div>
+
+      <div class="nav">
+        <a href="#planner">Planner</a>
+        <a href="#gpa">GPA</a>
+        <a href="#pomodoro">Pomodoro</a>
+        <a href="#notes">Notes</a>
+        <a href="#formulas">Formulas</a>
+        <a href="#interview">Interview</a>
+      </div>
+
+      <button class="btn primary" id="btnExport">Export Data</button>
+    </div>
+
+    <section class="hero">
+      <div class="card">
+        <div class="glowline"></div>
+        <div class="kicker"><span class="dot"></span> Built for engineering students • Works offline • Single HTML</div>
+        <h2>Your <span class="grad">all‑in‑one</span> student cockpit.</h2>
+        <p>
+          Track your study plan, calculate GPA, run a Pomodoro timer, save notes, store formulas,
+          and keep quick interview prep — all in one futuristic website.
+          Everything is saved locally in your browser (no login).
+        </p>
+        <div class="row">
+          <a class="btn" href="#planner">Start Planning</a>
+          <a class="btn" href="#gpa">Calculate GPA</a>
+          <a class="btn" href="#notes">Save Notes</a>
+          <button class="btn" id="btnReset">Reset</button>
+        </div>
+        <div class="row mini muted">
+          Tip: Press <span class="kbd">Ctrl</span> + <span class="kbd">S</span> to save this file. Data stays inside your browser.
+        </div>
+      </div>
+
+      <div class="card soft">
+        <div class="title">
+          <h3>Today Snapshot</h3>
+          <span id="snapDate">—</span>
+        </div>
+        <div class="list">
+          <div class="item">
+            <div class="top">
+              <h4>Planner Tasks</h4>
+              <span class="pill" id="snapTasks">0 total</span>
+            </div>
+            <p><span id="snapDone">0</span> done • <span id="snapPending">0</span> pending</p>
+            <div class="bar"><i id="snapBar"></i></div>
+          </div>
+
+          <div class="item">
+            <div class="top">
+              <h4>Notes Vault</h4>
+              <span class="pill" id="snapNotes">0 notes</span>
+            </div>
+            <p>Keep quick revision points and important links.</p>
+          </div>
+
+          <div class="item">
+            <div class="top">
+              <h4>Pomodoro</h4>
+              <span class="pill" id="snapPomo">Ready</span>
+            </div>
+            <p>Focus mode with sound + session counter.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+
+      <!-- PLANNER -->
+      <section id="planner" class="card col-7">
+        <div class="title">
+          <h3>Study Planner</h3>
+          <span>planner.v1</span>
+        </div>
+        <p class="muted mini">Add tasks, mark done, and stay consistent. Great for exams + assignments.</p>
+
+        <div class="two">
+          <div class="field">
+            <label>Task title</label>
+            <input id="taskTitle" placeholder="Eg: Unit-4 Thermodynamics revision" />
+          </div>
+          <div class="field">
+            <label>Priority</label>
+            <select id="taskPriority">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label>Due date</label>
+            <input id="taskDue" type="date" />
+          </div>
+          <div class="field">
+            <label>Estimated time (minutes)</label>
+            <input id="taskMins" type="number" min="5" step="5" placeholder="Eg: 60" />
+          </div>
+        </div>
+
+        <div class="row">
+          <button class="btn primary" id="btnAddTask">Add Task</button>
+          <button class="btn" id="btnClearDone">Clear Done</button>
+        </div>
+
+        <div class="list" id="taskList"></div>
+      </section>
+
+      <!-- GPA -->
+      <section id="gpa" class="card col-5">
+        <div class="title">
+          <h3>GPA / CGPA Tracker</h3>
+          <span>gpa.v1</span>
+        </div>
+        <p class="muted mini">Add subjects with credits and grade points. Calculates GPA instantly.</p>
+
+        <div class="two">
+          <div class="field">
+            <label>Subject</label>
+            <input id="subName" placeholder="Eg: Data Structures" />
+          </div>
+          <div class="field">
+            <label>Credits</label>
+            <input id="subCredits" type="number" min="1" step="1" placeholder="Eg: 3" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Grade</label>
+          <select id="subGrade">
+            <option value="10">O (10)</option>
+            <option value="9">A+ (9)</option>
+            <option value="8">A (8)</option>
+            <option value="7">B+ (7)</option>
+            <option value="6">B (6)</option>
+            <option value="5">C (5)</option>
+            <option value="0">U / RA (0)</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <button class="btn primary" id="btnAddSub">Add Subject</button>
+          <button class="btn" id="btnClearSub">Clear All</button>
+        </div>
+
+        <div class="item" style="margin-top:12px">
+          <div class="top">
+            <h4>Your GPA</h4>
+            <span class="pill" id="gpaValue">0.00</span>
+          </div>
+          <p>Total Credits: <b id="gpaCredits">0</b></p>
+        </div>
+
+        <div class="list" id="subList"></div>
+      </section>
+
+      <!-- POMODORO -->
+      <section id="pomodoro" class="card col-6">
+        <div class="title">
+          <h3>Pomodoro Focus</h3>
+          <span>focus.v1</span>
+        </div>
+        <p class="muted mini">25/5 mode by default. Customizable. Includes gentle beep.</p>
+
+        <div class="two">
+          <div class="field">
+            <label>Focus (minutes)</label>
+            <input id="pomoFocus" type="number" min="5" step="5" value="25" />
+          </div>
+          <div class="field">
+            <label>Break (minutes)</label>
+            <input id="pomoBreak" type="number" min="1" step="1" value="5" />
+          </div>
+        </div>
+
+        <div class="item" style="margin-top:12px">
+          <div class="top">
+            <h4>Status</h4>
+            <span class="pill" id="pomoMode">Ready</span>
+          </div>
+          <p class="mini muted">Sessions done: <b id="pomoSessions">0</b></p>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px">
+            <div style="font-family:var(--mono); font-size:34px; letter-spacing:1px" id="pomoTime">25:00</div>
+            <div class="row" style="margin:0">
+              <button class="btn primary" id="btnPomoStart">Start</button>
+              <button class="btn" id="btnPomoPause">Pause</button>
+              <button class="btn" id="btnPomoReset">Reset</button>
+            </div>
+          </div>
+          <div class="bar"><i id="pomoBar"></i></div>
+        </div>
+      </section>
+
+      <!-- NOTES -->
+      <section id="notes" class="card col-6">
+        <div class="title">
+          <h3>Notes Vault</h3>
+          <span>notes.v1</span>
+        </div>
+        <p class="muted mini">Save important notes for revision. Supports tags and links.</p>
+
+        <div class="two">
+          <div class="field">
+            <label>Title</label>
+            <input id="noteTitle" placeholder="Eg: DBMS Normalization" />
+          </div>
+          <div class="field">
+            <label>Tags (comma separated)</label>
+            <input id="noteTags" placeholder="Eg: sem5, exam, quick" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Note</label>
+          <textarea id="noteBody" placeholder="Write your points here..."></textarea>
+        </div>
+
+        <div class="row">
+          <button class="btn primary" id="btnAddNote">Save Note</button>
+          <button class="btn" id="btnClearNotes">Clear All</button>
+        </div>
+
+        <div class="field">
+          <label>Search notes</label>
+          <input id="noteSearch" placeholder="Search by title / tags / content..." />
+        </div>
+
+        <div class="list" id="noteList"></div>
+      </section>
+
+      <!-- FORMULAS -->
+      <section id="formulas" class="card col-8">
+        <div class="title">
+          <h3>Engineering Quick Formulas</h3>
+          <span>formula.v1</span>
+        </div>
+        <p class="muted mini">A mini cheat-sheet. Add your own formulas too.</p>
+
+        <div class="chips" id="formulaChips"></div>
+
+        <div class="item" style="margin-top:12px">
+          <div class="top">
+            <h4 id="formulaTitle">Select a topic</h4>
+            <span class="pill" id="formulaType">—</span>
+          </div>
+          <p id="formulaBody" style="white-space:pre-wrap; font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:10px">Choose a formula chip above.</p>
+        </div>
+
+        <div class="title" style="margin-top:14px">
+          <h3>Add Your Formula</h3>
+          <span>custom</span>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label>Topic</label>
+            <input id="custTopic" placeholder="Eg: Fluid Mechanics" />
+          </div>
+          <div class="field">
+            <label>Type</label>
+            <input id="custType" placeholder="Eg: Bernoulli" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Formula</label>
+          <textarea id="custBody" placeholder="Eg: P/ρg + V²/2g + z = constant"></textarea>
+        </div>
+
+        <div class="row">
+          <button class="btn primary" id="btnAddFormula">Add Formula</button>
+          <button class="btn" id="btnClearFormulas">Reset Custom</button>
+        </div>
+      </section>
+
+      <!-- INTERVIEW -->
+      <section id="interview" class="card col-4">
+        <div class="title">
+          <h3>Interview Prep</h3>
+          <span>prep.v1</span>
+        </div>
+        <p class="muted mini">Quick checklist for placements & IT interviews.</p>
+
+        <div class="list">
+          <div class="item">
+            <div class="top">
+              <h4>Daily</h4>
+              <span class="pill">10–30 mins</span>
+            </div>
+            <p>1 DSA problem • 10 mins English speaking • revise 1 concept</p>
+          </div>
+          <div class="item">
+            <div class="top">
+              <h4>Weekly</h4>
+              <span class="pill">2–3 hrs</span>
+            </div>
+            <p>1 mini project improvement • 1 mock interview • update resume</p>
+          </div>
+          <div class="item">
+            <div class="top">
+              <h4>Core Topics</h4>
+              <span class="pill">IT</span>
+            </div>
+            <p>OOP • SQL • Arrays/Strings • Basics of Networking • OS basics</p>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:12px">
+          <button class="btn" id="btnMotivate">Boost Mode</button>
+          <button class="btn" onclick="window.print()">Print</button>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <section class="card col-12 soft">
+        <div class="title">
+          <h3>About this Website</h3>
+          <span id="build">offline.local</span>
+        </div>
+        <p class="muted mini" style="margin:0">
+          This is a single HTML file. Your data is stored using <b>localStorage</b> inside your browser.
+          No internet required. No login. No tracking.
+        </p>
+        <div class="footer">© <span id="year"></span> NEON ENGINEER • Built as a single-file futuristic student toolkit.</div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <b id="toastTitle">Saved</b>
+    <small id="toastMsg">Done.</small>
+  </div>
+
+<script>
+/* =====================
+   Utilities
+===================== */
+const $ = (id) => document.getElementById(id);
+const uid = () => Math.random().toString(16).slice(2) + Date.now().toString(16);
+const fmtDate = (d) => new Date(d).toLocaleDateString(undefined, {year:"numeric", month:"short", day:"2-digit"});
+const clamp = (n,min,max) => Math.max(min, Math.min(max, n));
+
+function toast(title, msg){
+  $("toastTitle").textContent = title;
+  $("toastMsg").textContent = msg;
+  const t = $("toast");
+  t.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(()=> t.classList.remove("show"), 2200);
+}
+
+function load(key, fallback){
+  try{
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  }catch(e){ return fallback; }
+}
+function save(key, value){
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+/* =====================
+   Snapshot
+===================== */
+function refreshSnapshot(){
+  const tasks = load("ne_tasks", []);
+  const notes = load("ne_notes", []);
+  const done = tasks.filter(t=>t.done).length;
+  const pending = tasks.length - done;
+  $("snapTasks").textContent = tasks.length + " total";
+  $("snapDone").textContent = done;
+  $("snapPending").textContent = pending;
+  const pct = tasks.length ? Math.round(done*100/tasks.length) : 0;
+  $("snapBar").style.width = pct + "%";
+
+  $("snapNotes").textContent = notes.length + " notes";
+  $("snapDate").textContent = fmtDate(new Date());
+}
+
+/* =====================
+   Planner
+===================== */
+function renderTasks(){
+  const tasks = load("ne_tasks", []);
+  const box = $("taskList");
+  box.innerHTML = "";
+
+  if(!tasks.length){
+    box.innerHTML = `<div class="item"><div class="top"><h4>No tasks yet</h4><span class="pill">Add one</span></div>
+    <p>Start with 1 small task. Consistency beats motivation.</p></div>`;
+    refreshSnapshot();
+    return;
+  }
+
+  // Sort: not done first, then high priority, then due date
+  const pr = {High:0, Medium:1, Low:2};
+  tasks.sort((a,b)=>{
+    if(a.done !== b.done) return a.done ? 1 : -1;
+    if(pr[a.priority] !== pr[b.priority]) return pr[a.priority] - pr[b.priority];
+    const da = a.due ? new Date(a.due).getTime() : Infinity;
+    const db = b.due ? new Date(b.due).getTime() : Infinity;
+    return da - db;
+  });
+
+  for(const t of tasks){
+    const due = t.due ? fmtDate(t.due) : "No due";
+    const mins = t.mins ? `${t.mins} mins` : "—";
+    const color = t.priority === "High" ? "var(--bad)" : (t.priority==="Medium" ? "var(--warn)" : "var(--good)");
+    const el = document.createElement("div");
+    el.className = "item";
+    el.innerHTML = `
+      <div class="top">
+        <div>
+          <h4 style="text-decoration:${t.done ? "line-through" : "none"}; opacity:${t.done ? ".75" : "1"}">${escapeHtml(t.title)}</h4>
+          <div class="muted mini" style="margin-top:4px">
+            <span class="pill" style="border-color:rgba(255,255,255,.14); margin-right:6px">📅 ${due}</span>
+            <span class="pill" style="border-color:rgba(255,255,255,.14); margin-right:6px">⏱ ${mins}</span>
+            <span class="pill" style="border-color:rgba(255,255,255,.14)">⚡ <b style="color:${color}">${t.priority}</b></span>
+          </div>
+        </div>
+        <div class="row" style="margin:0">
+          <button class="btn ${t.done ? "" : "primary"}" data-act="toggle" data-id="${t.id}">${t.done ? "Undo" : "Done"}</button>
+          <button class="btn" data-act="del" data-id="${t.id}">Delete</button>
+        </div>
+      </div>
+    `;
+    box.appendChild(el);
+  }
+  refreshSnapshot();
+}
+
+$("btnAddTask").addEventListener("click", ()=>{
+  const title = $("taskTitle").value.trim();
+  const priority = $("taskPriority").value;
+  const due = $("taskDue").value || "";
+  const mins = Number($("taskMins").value || 0);
+
+  if(!title){
+    toast("Missing", "Task title is required.");
+    $("taskTitle").focus();
+    return;
+  }
+
+  const tasks = load("ne_tasks", []);
+  tasks.push({
+    id: uid(),
+    title,
+    priority,
+    due,
+    mins: mins>0 ? mins : "",
+    done:false,
+    created: Date.now()
+  });
+  save("ne_tasks", tasks);
+  $("taskTitle").value="";
+  $("taskMins").value="";
+  renderTasks();
+  toast("Saved", "Task added.");
+});
+
+$("btnClearDone").addEventListener("click", ()=>{
+  const tasks = load("ne_tasks", []);
+  const left = tasks.filter(t=>!t.done);
+  save("ne_tasks", left);
+  renderTasks();
+  toast("Cleaned", "Done tasks removed.");
+});
+
+$("taskList").addEventListener("click", (e)=>{
+  const btn = e.target.closest("button");
+  if(!btn) return;
+  const act = btn.getAttribute("data-act");
+  const id = btn.getAttribute("data-id");
+  let tasks = load("ne_tasks", []);
+
+  if(act==="toggle"){
+    tasks = tasks.map(t=> t.id===id ? {...t, done: !t.done} : t);
+    save("ne_tasks", tasks);
+    renderTasks();
+    toast("Updated", "Task status changed.");
+  }
+  if(act==="del"){
+    tasks = tasks.filter(t=>t.id!==id);
+    save("ne_tasks", tasks);
+    renderTasks();
+    toast("Deleted", "Task removed.");
+  }
+});
+
+/* =====================
+   GPA
+===================== */
+function renderSubjects(){
+  const subs = load("ne_subjects", []);
+  const box = $("subList");
+  box.innerHTML = "";
+
+  let totalCredits = 0;
+  let totalPoints = 0;
+
+  for(const s of subs){
+    totalCredits += Number(s.credits||0);
+    totalPoints += Number(s.credits||0) * Number(s.grade||0);
+  }
+
+  const gpa = totalCredits ? (totalPoints / totalCredits) : 0;
+  $("gpaValue").textContent = gpa.toFixed(2);
+  $("gpaCredits").textContent = totalCredits;
+
+  if(!subs.length){
+    box.innerHTML = `<div class="item"><div class="top"><h4>No subjects yet</h4><span class="pill">Add one</span></div>
+    <p>Add subjects with credits + grade to calculate GPA.</p></div>`;
+    return;
+  }
+
+  subs.forEach((s)=>{
+    const el = document.createElement("div");
+    el.className = "item";
+    el.innerHTML = `
+      <div class="top">
+        <div>
+          <h4>${escapeHtml(s.name)}</h4>
+          <p>Credits: <b>${s.credits}</b> • Grade Point: <b>${s.grade}</b></p>
+        </div>
+        <button class="btn" data-id="${s.id}">Delete</button>
+      </div>
+    `;
+    box.appendChild(el);
+  });
+}
+
+$("btnAddSub").addEventListener("click", ()=>{
+  const name = $("subName").value.trim();
+  const credits = Number($("subCredits").value || 0);
+  const grade = Number($("subGrade").value || 0);
+
+  if(!name){
+    toast("Missing", "Subject name is required.");
+    $("subName").focus();
+    return;
+  }
+  if(!(credits>0)){
+    toast("Missing", "Credits must be greater than 0.");
+    $("subCredits").focus();
+    return;
+  }
+
+  const subs = load("ne_subjects", []);
+  subs.push({id:uid(), name, credits, grade});
+  save("ne_subjects", subs);
+  $("subName").value="";
+  $("subCredits").value="";
+  renderSubjects();
+  toast("Saved", "Subject added.");
+});
+
+$("btnClearSub").addEventListener("click", ()=>{
+  save("ne_subjects", []);
+  renderSubjects();
+  toast("Reset", "All subjects cleared.");
+});
+
+$("subList").addEventListener("click", (e)=>{
+  const btn = e.target.closest("button");
+  if(!btn) return;
+  const id = btn.getAttribute("data-id");
+  let subs = load("ne_subjects", []);
+  subs = subs.filter(s=>s.id!==id);
+  save("ne_subjects", subs);
+  renderSubjects();
+  toast("Deleted", "Subject removed.");
+});
+
+/* =====================
+   Pomodoro
+===================== */
+let pomo = {
+  mode: "Ready", // Focus | Break
+  running:false,
+  secondsLeft: 25*60,
+  totalSeconds: 25*60,
+  sessions: load("ne_pomo_sessions", 0),
+  timer: null
+};
+
+function beep(){
+  // WebAudio beep (no external file)
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.value = 880;
+    g.gain.value = 0.06;
+    o.connect(g); g.connect(ctx.destination);
+    o.start();
+    setTimeout(()=>{ o.stop(); ctx.close(); }, 180);
+  }catch(e){}
+}
+
+function setPomoUI(){
+  $("pomoMode").textContent = pomo.mode;
+  $("pomoSessions").textContent = pomo.sessions;
+  const m = Math.floor(pomo.secondsLeft/60);
+  const s = pomo.secondsLeft%60;
+  $("pomoTime").textContent = String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+  const pct = pomo.totalSeconds ? (100*(pomo.totalSeconds - pomo.secondsLeft)/pomo.totalSeconds) : 0;
+  $("pomoBar").style.width = clamp(pct,0,100) + "%";
+  $("snapPomo").textContent = pomo.running ? (pomo.mode + " running") : pomo.mode;
+}
+
+function resetToFocus(){
+  const focus = clamp(Number($("pomoFocus").value||25), 5, 240);
+  pomo.mode = "Focus";
+  pomo.running = false;
+  pomo.totalSeconds = focus*60;
+  pomo.secondsLeft = focus*60;
+  clearInterval(pomo.timer);
+  pomo.timer = null;
+  setPomoUI();
+}
+
+function resetToBreak(){
+  const br = clamp(Number($("pomoBreak").value||5), 1, 60);
+  pomo.mode = "Break";
+  pomo.running = false;
+  pomo.totalSeconds = br*60;
+  pomo.secondsLeft = br*60;
+  clearInterval(pomo.timer);
+  pomo.timer = null;
+  setPomoUI();
+}
+
+function startPomo(){
+  if(pomo.running) return;
+  pomo.running = true;
+  setPomoUI();
+
+  pomo.timer = setInterval(()=>{
+    if(pomo.secondsLeft <= 0){
+      clearInterval(pomo.timer);
+      pomo.timer = null;
+      pomo.running = false;
+      beep();
+
+      if(pomo.mode === "Focus"){
+        pomo.sessions += 1;
+        save("ne_pomo_sessions", pomo.sessions);
+        toast("Focus done", "Break time 🚀");
+        resetToBreak();
+      }else{
+        toast("Break done", "Back to focus ⚡");
+        resetToFocus();
+      }
+      return;
+    }
+    pomo.secondsLeft -= 1;
+    setPomoUI();
+  }, 1000);
+}
+
+function pausePomo(){
+  pomo.running = false;
+  clearInterval(pomo.timer);
+  pomo.timer = null;
+  setPomoUI();
+}
+
+$("btnPomoStart").addEventListener("click", ()=>{
+  // Ensure mode is not Ready
+  if(pomo.mode==="Ready") resetToFocus();
+  startPomo();
+});
+$("btnPomoPause").addEventListener("click", pausePomo);
+$("btnPomoReset").addEventListener("click", ()=>{
+  resetToFocus();
+  toast("Reset", "Pomodoro reset to focus.");
+});
+
+/* =====================
+   Notes
+===================== */
+function renderNotes(){
+  const notes = load("ne_notes", []);
+  const q = $("noteSearch").value.trim().toLowerCase();
+  const box = $("noteList");
+  box.innerHTML = "";
+
+  let filtered = notes;
+  if(q){
+    filtered = notes.filter(n =>
+      (n.title||"").toLowerCase().includes(q) ||
+      (n.tags||"").toLowerCase().includes(q) ||
+      (n.body||"").toLowerCase().includes(q)
+    );
+  }
+
+  if(!filtered.length){
+    box.innerHTML = `<div class="item"><div class="top"><h4>${notes.length ? "No match" : "No notes yet"}</h4><span class="pill">${notes.length ? "Try another search" : "Add one"}</span></div>
+    <p>${notes.length ? "Search is active." : "Save quick revision points here."}</p></div>`;
+    refreshSnapshot();
+    return;
+  }
+
+  // newest first
+  filtered.sort((a,b)=> b.created - a.created);
+
+  filtered.forEach(n=>{
+    const el = document.createElement("div");
+    el.className = "item";
+    const tags = (n.tags||"").split(",").map(t=>t.trim()).filter(Boolean).slice(0,6);
+    el.innerHTML = `
+      <div class="top">
+        <div>
+          <h4>${escapeHtml(n.title)}</h4>
+          <p>${escapeHtml(n.body).slice(0,160)}${n.body.length>160 ? "..." : ""}</p>
+          <div class="chips" style="margin-top:8px">
+            ${tags.map(t=>`<span class="chip">${escapeHtml(t)}</span>`).join("")}
+          </div>
+        </div>
+        <div class="row" style="margin:0">
+          <button class="btn" data-act="copy" data-id="${n.id}">Copy</button>
+          <button class="btn" data-act="del" data-id="${n.id}">Delete</button>
+        </div>
+      </div>
+    `;
+    box.appendChild(el);
+  });
+
+  refreshSnapshot();
+}
+
+$("btnAddNote").addEventListener("click", ()=>{
+  const title = $("noteTitle").value.trim();
+  const tags = $("noteTags").value.trim();
+  const body = $("noteBody").value.trim();
+
+  if(!title || !body){
+    toast("Missing", "Title and note are required.");
+    return;
+  }
+
+  const notes = load("ne_notes", []);
+  notes.push({id:uid(), title, tags, body, created: Date.now()});
+  save("ne_notes", notes);
+
+  $("noteTitle").value="";
+  $("noteTags").value="";
+  $("noteBody").value="";
+  renderNotes();
+  toast("Saved", "Note added to vault.");
+});
+
+$("btnClearNotes").addEventListener("click", ()=>{
+  save("ne_notes", []);
+  renderNotes();
+  toast("Reset", "All notes cleared.");
+});
+
+$("noteSearch").addEventListener("input", renderNotes);
+
+$("noteList").addEventListener("click", async (e)=>{
+  const btn = e.target.closest("button");
+  if(!btn) return;
+  const act = btn.getAttribute("data-act");
+  const id = btn.getAttribute("data-id");
+  let notes = load("ne_notes", []);
+  const note = notes.find(n=>n.id===id);
+
+  if(act==="del"){
+    notes = notes.filter(n=>n.id!==id);
+    save("ne_notes", notes);
+    renderNotes();
+    toast("Deleted", "Note removed.");
+  }
+  if(act==="copy" && note){
+    try{
+      await navigator.clipboard.writeText(note.body);
+      toast("Copied", "Note copied to clipboard.");
+    }catch(e){
+      toast("Oops", "Clipboard not allowed in this browser.");
+    }
+  }
+});
+
+/* =====================
+   Formulas
+===================== */
+const builtinFormulas = [
+  {topic:"Math", type:"Quadratic", body:"x = ( -b ± √(b² - 4ac) ) / (2a)"},
+  {topic:"Math", type:"Derivative", body:"d/dx (x^n) = n x^(n-1)"},
+  {topic:"Physics", type:"Kinematics", body:"v = u + at\n s = ut + ½at²\n v² = u² + 2as"},
+  {topic:"Physics", type:"Ohm's Law", body:"V = I R"},
+  {topic:"Mechanics", type:"Stress", body:"σ = F/A\n ε = ΔL/L\n E = σ/ε"},
+  {topic:"Thermal", type:"Heat Transfer", body:"Q = m c ΔT\n q = -k A (dT/dx)"},
+  {topic:"Electrical", type:"Power", body:"P = VI\n P = I²R\n P = V²/R"},
+  {topic:"Fluid", type:"Continuity", body:"A₁V₁ = A₂V₂"},
+  {topic:"Fluid", type:"Bernoulli", body:"P/ρg + V²/2g + z = constant"},
+  {topic:"Programming", type:"Big-O", body:"O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2^n) < O(n!)"},
+];
+
+function getAllFormulas(){
+  const custom = load("ne_formulas_custom", []);
+  return [...builtinFormulas, ...custom];
+}
+
+function renderFormulaChips(){
+  const all = getAllFormulas();
+  const topics = [...new Set(all.map(f=>f.topic))].sort();
+  const box = $("formulaChips");
+  box.innerHTML = "";
+
+  topics.forEach(topic=>{
+    const el = document.createElement("span");
+    el.className = "chip";
+    el.style.cursor = "pointer";
+    el.textContent = topic;
+    el.addEventListener("click", ()=>{
+      const first = all.find(f=>f.topic===topic);
+      showFormula(first);
+    });
+    box.appendChild(el);
+  });
+
+  const add = document.createElement("span");
+  add.className = "chip";
+  add.style.cursor="pointer";
+  add.textContent = "★ Custom";
+  add.addEventListener("click", ()=>{
+    const custom = load("ne_formulas_custom", []);
+    if(!custom.length){
+      toast("Custom", "No custom formulas yet.");
+      return;
+    }
+    showFormula(custom[custom.length-1]);
+  });
+  box.appendChild(add);
+}
+
+function showFormula(f){
+  if(!f) return;
+  $("formulaTitle").textContent = f.topic;
+  $("formulaType").textContent = f.type;
+  $("formulaBody").textContent = f.body;
+}
+
+$("btnAddFormula").addEventListener("click", ()=>{
+  const topic = $("custTopic").value.trim();
+  const type = $("custType").value.trim();
+  const body = $("custBody").value.trim();
+
+  if(!topic || !type || !body){
+    toast("Missing", "Topic, type and formula are required.");
+    return;
+  }
+  const custom = load("ne_formulas_custom", []);
+  custom.push({id:uid(), topic, type, body, created: Date.now()});
+  save("ne_formulas_custom", custom);
+
+  $("custTopic").value="";
+  $("custType").value="";
+  $("custBody").value="";
+  renderFormulaChips();
+  toast("Saved", "Formula added.");
+});
+
+$("btnClearFormulas").addEventListener("click", ()=>{
+  save("ne_formulas_custom", []);
+  renderFormulaChips();
+  toast("Reset", "Custom formulas cleared.");
+});
+
+/* =====================
+   Export / Reset / Motivation
+===================== */
+function exportData(){
+  const data = {
+    tasks: load("ne_tasks", []),
+    subjects: load("ne_subjects", []),
+    notes: load("ne_notes", []),
+    formulas_custom: load("ne_formulas_custom", []),
+    pomo_sessions: load("ne_pomo_sessions", 0),
+    exported_at: new Date().toISOString(),
+    app: "NEON ENGINEER Student Hub"
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "neon_engineer_export.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  toast("Exported", "Downloaded your data as JSON.");
+}
+
+$("btnExport").addEventListener("click", exportData);
+
+$("btnReset").addEventListener("click", ()=>{
+  const ok = confirm("Reset everything? This will clear planner, notes, GPA and custom formulas.");
+  if(!ok) return;
+  localStorage.removeItem("ne_tasks");
+  localStorage.removeItem("ne_subjects");
+  localStorage.removeItem("ne_notes");
+  localStorage.removeItem("ne_formulas_custom");
+  localStorage.removeItem("ne_pomo_sessions");
+  pomo.sessions = 0;
+  save("ne_pomo_sessions", 0);
+  resetToFocus();
+  renderTasks();
+  renderSubjects();
+  renderNotes();
+  renderFormulaChips();
+  refreshSnapshot();
+  toast("Reset", "All data cleared.");
+});
+
+$("btnMotivate").addEventListener("click", ()=>{
+  const lines = [
+    "One hour of focus beats 10 hours of stress.",
+    "You don’t need motivation — you need a system.",
+    "Small progress daily = big results.",
+    "Your future self is watching. Make them proud.",
+    "Do it scared. Do it tired. Just do it."
+  ];
+  const pick = lines[Math.floor(Math.random()*lines.length)];
+  toast("Boost Mode ⚡", pick);
+});
+
+/* =====================
+   Safety: escape HTML
+===================== */
+function escapeHtml(str){
+  return (str||"").replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+/* =====================
+   Init
+===================== */
+document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("build").textContent = "build." + new Date().toISOString().slice(0,10);
+
+renderTasks();
+renderSubjects();
+renderNotes();
+renderFormulaChips();
+resetToFocus();
+refreshSnapshot();
+</script>
+</body>
+</html>
